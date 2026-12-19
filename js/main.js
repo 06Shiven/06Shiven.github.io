@@ -1,201 +1,167 @@
-/* -----------------------------------------------
-					Js Main
---------------------------------------------------
-
-    Template Name: Baha - Personal Portfolio Template
-    Author: Malyarchuk
-    Copyright: 2019
-
---------------------------------------------------
-
-Table of Content
-
-	1. Preloader
-	2. Sound Start
-	3. Isotope Portfolio Setup
-	4. Blogs Masonry Setup
-	5. Active Current Link
-	6. Mobile Toggle Click Setup
-	7. Testimonials OwlCarousel
-	8. Chart Setup
-	9. Portfolio Tilt Setup
-	10. Portfolio Image Link
-	11. Portfolio Video Link
-	12. Blog Video Link
-	13. Validate Contact Form
-	14. Google Map
-	15. Particles JS
-
------------------------------------ */
-import "./imagesloaded.pkgd.min.js";
-
-$(window).on("load", function () {
-  /* -----------------------------------
-				1. Preloader
-	----------------------------------- */
-  $("#preloader").delay(1000).addClass("loaded");
-
-  /* -----------------------------------
-			  2. Sound Setup
-	----------------------------------- */
-  $("body").append(
-    '<audio loop autoplay volume="0" id="audio-player"><source src="music.mp3" type="audio/mpeg"></audio>'
-  );
-  var audio = document.getElementById("audio-player");
-  audio.volume = 0.2;
-
-  if ($(window).length) {
-    $(".music-bg").css({ visibility: "visible" });
-    $("body").addClass("audio-on");
-    if ($("body").hasClass("audio-off")) {
-      $("body").removeClass("audio-on");
-    }
-    $(".music-bg").on("click", function () {
-      $("body").toggleClass("audio-on audio-off");
-      if ($("body").hasClass("audio-off")) {
-        audio.pause();
-      }
-      if ($("body").hasClass("audio-on")) {
-        audio.play();
-      }
-    });
-  }
-
-  /* -----------------------------------
-			3. Isotope Portfolio Setup
-	----------------------------------- */
-  if ($(".portfolio-items").length) {
-    var $elements = $(".portfolio-items").imagesLoaded(function () {
-      console.log("portfolio images loaded");
-      $elements.isotope();
-    });
-    var $filters = $(".portfolio-filter ul li");
-    // layout Isotope after each image loads
-
-    $filters.on("click", function () {
-      $filters.removeClass("active");
-      $(this).addClass("active");
-      var selector = $(this).data("filter");
-      $(".portfolio-items").isotope({
-        filter: selector,
-        hiddenStyle: {
-          transform: "scale(.2) skew(30deg)",
-          opacity: 0,
-        },
-        visibleStyle: {
-          transform: "scale(1) skew(0deg)",
-          opacity: 1,
-        },
-        transitionDuration: ".5s",
-      });
-
-      // $elements.imagesLoaded().progress(function () {
-      //   console.log("imagesLoaded");
-      //   $elements.isotope("layout");
-      // });
-    });
-  }
-
-  /* -----------------------------------
-			4. Blogs Masonry Setup
-	----------------------------------- */
-  // $(".blog-masonry").isotope({ layoutMode: "moduloColumns" });
-  var $blog = $(".blog-masonry").imagesLoaded(function () {
-    console.log("blog images loaded");
-    $blog.isotope({ layoutMode: "moduloColumns" });
-  });
-});
-
-$(document).ready(function () {
+/* Site chrome: nav, reveal-on-scroll, hero particle field, card glow. */
+(function () {
   "use strict";
+  document.documentElement.classList.add("js");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* -----------------------------------
-			5. Active Current Link
-	----------------------------------- */
-  $(".header-main ul li a").on("click", function () {
-    if ($(".header-main.on").length) {
-      $(".header-main").removeClass("on");
-    }
-  });
+  // ---------- Year ----------
+  const yr = document.getElementById("year");
+  if (yr) yr.textContent = new Date().getFullYear();
 
-  /* -----------------------------------
-		6. Mobile Toggle Click Setup
-	----------------------------------- */
-  $(".header-toggle").on("click", function () {
-    $(".header-main").toggleClass("on");
-  });
+  // ---------- Nav ----------
+  const nav = document.getElementById("nav");
+  const toggle = nav.querySelector(".nav-toggle");
+  const links = document.getElementById("nav-links");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-  /* -----------------------------------
-	      7. Testimonials OwlCarousel
-	----------------------------------- */
-  $(".testimonial .owl-carousel").owlCarousel({
-    loop: true,
-    margin: 30,
-    autoplay: true,
-    smartSpeed: 500,
-    responsiveClass: true,
-    dots: false,
-    autoplayHoverPause: true,
-    responsive: {
-      0: {
-        items: 1,
-      },
-      800: {
-        items: 1,
-      },
-      1000: {
-        items: 2,
-      },
-    },
-  });
+  function setMenu(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    links.classList.toggle("open", open);
+    nav.classList.toggle("menu-open", open);
+  }
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-  /* -----------------------------------
-	      	8. Chart Setup
-	----------------------------------- */
-  if ($(".chart").length > 0) {
-    $(".chart").easyPieChart({
-      trackColor: "#0e0f10",
-      scaleColor: false,
-      easing: "easeOutBounce",
-      scaleLength: 4,
-      lineCap: "square",
-      lineWidth: 5,
-      size: 130,
-      animate: {
-        duration: 2500,
-        enabled: true,
-      },
-    });
+  // Active section highlight
+  const navAnchors = [...links.querySelectorAll('a[href^="#"]')];
+  const sections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const so = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => so.observe(s));
   }
 
-  /* -----------------------------------
-	      	9. Portfolio Tilt Setup
-	----------------------------------- */
-  $(".pt-portfolio .portfolio-items .item figure").tilt({
-    maxTilt: 3,
-    glare: true,
-    maxGlare: 0.6,
-    reverse: true,
+  // ---------- Reveal on scroll ----------
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach((el, i) => {
+      // small stagger for siblings in grids
+      const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.classList.contains("reveal")) : [];
+      const idx = sibs.indexOf(el);
+      if (idx > 0) el.style.transitionDelay = Math.min(idx * 70, 350) + "ms";
+      ro.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add("in"));
+  }
+
+  // ---------- Card spotlight ----------
+  document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
   });
 
-  /* -----------------------------------
-	      10. Portfolio Image Link
-	----------------------------------- */
-  $(".portfolio-items .image-link").magnificPopup({
-    type: "image",
-  });
+  // ---------- Hero particle field ----------
+  const canvas = document.getElementById("hero-bg");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0, dpr = 1, parts = [], running = true, raf = 0;
+  const mouse = { x: -9999, y: -9999, active: false };
+  const COLORS = ["167,139,250", "244,114,182", "34,211,238"];
 
-  /* -----------------------------------
-	      11. Portfolio Video Link
-	----------------------------------- */
-  $(".portfolio-items .video-link").magnificPopup({
-    type: "iframe",
-  });
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(110, Math.max(36, (w * h) / 14000)));
+    parts = [];
+    for (let i = 0; i < count; i++) {
+      parts.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.8, c: COLORS[i % 7 === 0 ? 1 : i % 5 === 0 ? 2 : 0],
+      });
+    }
+    if (reduceMotion || !running) draw();
+  }
 
-  /* -----------------------------------
-	      12. Blog Video Link
-	----------------------------------- */
-  $(".pt-blog .blog-item .thumbnail .btn-play").magnificPopup({
-    type: "iframe",
+  function step() {
+    for (const p of parts) {
+      if (mouse.active) {
+        const dx = mouse.x - p.x, dy = mouse.y - p.y, d2 = dx * dx + dy * dy;
+        if (d2 < 32000 && d2 > 1) {
+          const d = Math.sqrt(d2), f = (1 - d / 179) * 0.05;
+          p.vx += (dx / d) * f; p.vy += (dy / d) * f;
+        }
+      }
+      p.vx *= 0.985; p.vy *= 0.985;
+      const sp = Math.hypot(p.vx, p.vy);
+      if (sp < 0.12) { p.vx += (Math.random() - 0.5) * 0.04; p.vy += (Math.random() - 0.5) * 0.04; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
+      if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const maxD = 120, maxD2 = maxD * maxD;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < parts.length; i++) {
+      const a = parts[i];
+      for (let j = i + 1; j < parts.length; j++) {
+        const b = parts[j];
+        const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < maxD2) {
+          ctx.strokeStyle = "rgba(167,139,250," + (0.22 * (1 - d2 / maxD2)).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (mouse.active) {
+        const dx = a.x - mouse.x, dy = a.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 30000) {
+          ctx.strokeStyle = "rgba(34,211,238," + (0.35 * (1 - d2 / 30000)).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+    }
+    for (const p of parts) {
+      ctx.fillStyle = "rgba(" + p.c + ",0.9)";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function loop() {
+    if (!running) { raf = 0; return; }
+    step(); draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  const hero = canvas.parentElement;
+  hero.addEventListener("pointermove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.active = true;
   });
-});
+  hero.addEventListener("pointerleave", () => { mouse.active = false; });
+
+  window.addEventListener("resize", resize);
+  resize();
+  if (reduceMotion) { running = false; draw(); return; }
+
+  const start = () => { if (!raf) { running = true; raf = requestAnimationFrame(loop); } };
+  const stop = () => { running = false; };
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(hero);
+  } else start();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop(); else if (hero.getBoundingClientRect().bottom > 0) start();
+  });
+})();

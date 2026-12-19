@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Bouncy layer: springy, reactive motion on top of style.css.
+   Everything is scoped under html.bouncy, which main.js only adds when the
+   visitor has NOT asked for reduced motion, so nothing here can ever apply
+   for them.
+   ========================================================================== */
+:root {
+  --spring: cubic-bezier(.34, 1.56, .64, 1);      /* overshoot then settle */
+  --spring-big: cubic-bezier(.28, 1.9, .5, .9);   /* extra boing */
+  --snap: cubic-bezier(.2, .9, .3, 1);
+}
+
+/* ---------- Buttons: lift, squish, magnetic pull ---------- */
+.bouncy .btn,
+.bouncy .card-link,
+.bouncy .nav-links a,
+.bouncy .plc-btn {
+  --tx: 0px; --ty: 0px; --lift: 0px; --s: 1;
+  transform: translate(var(--tx), calc(var(--ty) + var(--lift))) scale(var(--s));
+  transition: transform .45s var(--spring), box-shadow .3s, background .2s, border-color .2s, color .2s;
+}
+.bouncy .btn:hover { --lift: -3px; --s: 1.04; transform: translate(var(--tx), calc(var(--ty) + var(--lift))) scale(var(--s)); }
+.bouncy .btn:active { --s: .92; --lift: 1px; transition-duration: .08s; }
+.bouncy .btn-sm:hover { --lift: -2px; --s: 1.05; }
+.bouncy .nav-links a:hover { --lift: -2px; }
+.bouncy .nav-links a:active { --s: .9; transition-duration: .08s; }
+.bouncy .card-link:hover { --tx: 6px; transform: translate(var(--tx), 0) scale(1); }
+.bouncy .card-link:active { --s: .92; }
+.bouncy .plc-btn:active, .bouncy .plc-btn[aria-pressed="true"] { --s: .95; }
+/* while the cursor is steering a magnetic button, follow it quickly */
+.bouncy .magnet.pulling { transition: transform .15s var(--snap), box-shadow .3s, background .2s, border-color .2s; }
+
+/* press "pop" ring */
+.bouncy .btn { position: relative; overflow: hidden; }
+.bouncy .btn .pop {
+  position: absolute; border-radius: 50%; pointer-events: none; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  background: rgba(255, 255, 255, .45); transform: scale(0); animation: pop .55s var(--snap) forwards;
+}
+@keyframes pop { to { transform: scale(26); opacity: 0; } }
+
+/* ---------- Logo wobble ---------- */
+.bouncy .logo span { transition: transform .6s var(--spring-big); }
+.bouncy .logo:hover span { transform: rotate(-12deg) scale(1.15); }
+.bouncy .logo:active span { transform: rotate(8deg) scale(.88); transition-duration: .1s; }
+
+/* ---------- Hero name: letters drop in, then boing on hover ---------- */
+.bouncy .hero-name .ch {
+  display: inline-block; transform-origin: 50% 90%; cursor: default;
+  animation: drop .9s var(--spring-big) backwards; animation-delay: calc(var(--i) * 45ms + 120ms);
+}
+.bouncy .hero-name .grad { animation: none; background: none; -webkit-background-clip: initial; background-clip: initial; }
+.bouncy .hero-name .grad .ch {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--pink) 50%, var(--cyan) 100%);
+  background-size: 700% 100%; background-position: calc(var(--j) * 100%) 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bouncy .hero-name .ch.landed { animation: none; }
+.bouncy .hero-name .ch.landed.boing { animation: boing .75s var(--spring); }
+@keyframes drop {
+  0% { opacity: 0; transform: translateY(-60%) scaleY(1.15); }
+  60% { opacity: 1; transform: translateY(6%) scale(1.08, .9); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes boing {
+  0% { transform: none; }
+  25% { transform: translateY(-22%) scale(.92, 1.12) rotate(-4deg); }
+  50% { transform: translateY(2%) scale(1.12, .88); }
+  70% { transform: translateY(-6%) scale(.97, 1.04) rotate(2deg); }
+  100% { transform: none; }
+}
+
+/* hero intro: everything else pops in after the name */
+.bouncy .hero-content > :not(.hero-name) { animation: rise .9s var(--spring) backwards; }
+.bouncy .hero-content > .badge { animation-delay: .05s; }
+.bouncy .hero-content > .hero-title { animation-delay: .55s; }
+.bouncy .hero-content > .hero-sub { animation-delay: .65s; }
+.bouncy .hero-content > .hero-ctas { animation-delay: .75s; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+.bouncy .badge { transition: transform .5s var(--spring); }
+.bouncy .badge:hover { transform: scale(1.06) rotate(-1.5deg); }
+
+/* ---------- Scroll reveal with overshoot ---------- */
+.bouncy.js .reveal { opacity: 0; transform: translateY(46px) scale(.95); transition: opacity .6s ease, transform .95s var(--spring); }
+.bouncy.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Cards: spring lift + 3D tilt toward the cursor ---------- */
+.bouncy .card {
+  --rx: 0deg; --ry: 0deg; --lift: 0px;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition: transform .7s var(--spring), border-color .3s, box-shadow .3s;
+  will-change: transform;
+}
+.bouncy .card:hover { --lift: -8px; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift)); }
+.bouncy .card.tilting { transition: transform .18s ease-out, border-color .3s, box-shadow .3s; }
+.bouncy .card:active { --lift: -3px; }
+.bouncy .card-icon { transition: transform .6s var(--spring-big); }
+.bouncy .card:hover .card-icon { transform: rotate(-10deg) scale(1.15); }
+/* when a card is revealed, keep the reveal spring but let tilt take over afterwards */
+.bouncy.js .card.reveal.in { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift)); }
+.bouncy.js .card.reveal.in:hover { --lift: -8px; }
+
+/* ---------- Pills & tags jiggle ---------- */
+.bouncy .pills li, .bouncy .tags li { transition: transform .45s var(--spring), border-color .2s, background .2s; }
+.bouncy .pills li:hover { transform: translateY(-4px) scale(1.08) rotate(-2deg); }
+.bouncy .pills li:nth-child(even):hover { transform: translateY(-4px) scale(1.08) rotate(2deg); }
+.bouncy .pills li:active { transform: scale(.9); transition-duration: .08s; }
+.bouncy .tags li:hover { transform: translateY(-2px) scale(1.08); }
+.bouncy .skill-group { transition: transform .6s var(--spring), border-color .3s; }
+.bouncy .skill-group:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+
+/* ---------- Facts / readouts / timeline ---------- */
+.bouncy .facts li { transition: transform .5s var(--spring), border-color .3s; }
+.bouncy .facts li:hover { transform: translateX(6px); border-color: var(--border-strong); }
+.bouncy .ro { transition: transform .45s var(--spring), border-color .3s; }
+.bouncy .ro:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+.bouncy .tl-item.in .tl-dot { animation: dotpop .7s var(--spring-big) .2s backwards; }
+@keyframes dotpop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+.bouncy .tl-item { transition: opacity .6s ease, transform .95s var(--spring); }
+.bouncy .tl-item:hover h3 { color: #c4b5fd; }
+.bouncy .about-photo { transition: transform .7s var(--spring); }
+.bouncy .about-photo:hover { transform: rotate(-2deg) scale(1.03); }
+
+/* ---------- Lab: sliding tab ink + springy panels and sliders ---------- */
+.bouncy .lab-tabs { position: relative; }
+.bouncy .lab-tabs .tab-ink {
+  position: absolute; top: 6px; left: 0; height: calc(100% - 12px); width: 0; border-radius: 10px; z-index: 0; pointer-events: none;
+  background: linear-gradient(135deg, var(--accent-strong), #7c3aed); box-shadow: 0 6px 20px -8px rgba(139, 92, 246, .8);
+  transition: transform .55s var(--spring), width .55s var(--spring);
+}
+.bouncy .lab-tabs button { position: relative; z-index: 1; transition: color .25s, transform .4s var(--spring); }
+.bouncy .lab-tabs.has-ink button[aria-selected="true"] { background: transparent; box-shadow: none; }
+.bouncy .lab-tabs button:active { transform: scale(.92); transition-duration: .08s; }
+.bouncy .lab-panel { animation: panelBounce .6s var(--spring); }
+@keyframes panelBounce { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.bouncy input[type="range"]::-webkit-slider-thumb { transition: transform .35s var(--spring), box-shadow .2s; }
+.bouncy input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.25); }
+.bouncy input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.45); box-shadow: 0 0 0 8px rgba(139, 92, 246, .25); }
+.bouncy .chip.active { animation: chipPop .45s var(--spring); }
+@keyframes chipPop { 40% { transform: scale(1.12); } 100% { transform: none; } }
+.bouncy .check input { transition: transform .3s var(--spring); }
+.bouncy .check input:active { transform: scale(.8); }
+.bouncy .check input:checked { animation: chipPop .4s var(--spring); }
+
+/* ---------- Contact form ---------- */
+.bouncy .field input, .bouncy .field textarea { transition: border-color .2s, box-shadow .2s, transform .4s var(--spring); }
+.bouncy .field input:focus, .bouncy .field textarea:focus { transform: translateY(-2px); }
+.bouncy .field.invalid input, .bouncy .field.invalid textarea { animation: shake .45s var(--snap); }
+@keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+.bouncy .form-status.ok { animation: rise .6s var(--spring); }
+
+/* ---------- Scroll hint bounces ---------- */
+.bouncy .scroll-hint { animation: hintBob 2.2s var(--spring) infinite; }
+@keyframes hintBob { 0%, 60%, 100% { transform: translateX(-50%); } 30% { transform: translateX(-50%) translateY(8px); } }

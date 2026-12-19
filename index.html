@@ -1,780 +1,525 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shiven Jaiswal</title>
-  <link rel="icon" href="img/shiven-pfp.jpg" />
-
-  <!-- AOS CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-  <!-- Bootstrap & FontAwesome -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <!-- Fonts & Particles -->
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
-
-
-
-
-  <style>
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-      font-family: 'Fira Code', monospace;
-      background-color: #0a0a0a;
-      color: white;
-      overflow-x: hidden;
-    }
-
-    section {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 60px 20px;
-    }
-
-    #home {
-      position: relative;
-      background-image: url('img/bg.jpg');
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
-    }
-
-    #home::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 200px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #0a0a0a 100%);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    #home>div {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-    }
-
-    #particles-js {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    canvas {
-      display: block;
-      position: absolute !important;
-      top: 0;
-      left: 0;
-      width: 100% !important;
-      height: 100% !important;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    #typed-text-wrapper {
-      font-size: 1.5rem;
-      position: relative;
-    }
-
-    #typed-text-wrapper::after {
-      content: "";
-      position: absolute;
-      right: -4px;
-      top: 0;
-      width: 2px;
-      height: 1.5em;
-      background: white;
-      animation: blink 0.8s infinite;
-    }
-
-    @keyframes blink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0;
-      }
-    }
-
-    .social ul {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 0;
-      margin-top: 20px;
-    }
-
-    .social ul li a {
-      color: #0af;
-      font-size: 1.5rem;
-    }
-
-    img.rounded-circle {
-      max-width: 250px;
-    }
-
-    /* Absolute canvas should never create a scrollbar */
-    canvas {
-      position: fixed !important;
-      top: 0;
-      left: 0;
-      width: 100vw !important;
-      height: 100vh !important;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden !important;
-    }
-
-    /* Prevent internal scrollable containers */
-    #particles-js {
-      position: fixed !important;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      overflow: hidden !important;
-    }
-
-    body {
-      overflow: hidden;
-    }
-
-    #main-scroll {
-      overflow-y: auto;
-      height: 100vh;
-      scroll-behavior: smooth;
-    }
-
-    #resume,
-    #resume * {
-      position: relative;
-      z-index: 5;
-    }
-
-    #projects,
-    #projects * {
-      position: relative;
-      z-index: 5;
-    }
-
-
-    /* Side Bar Style*/
-
-    #sidebar-nav {
-      position: fixed;
-      top: 50%;
-      left: 20px;
-      transform: translateY(-50%);
-      z-index: 100;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    #sidebar-nav ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    #sidebar-nav li {
-      margin: 14px 0;
-    }
-
-    #sidebar-nav a {
-      display: block;
-      color: #888;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 25px;
-      /* ← increased from 16px */
-      transform: scale(1);
-      transition:
-        transform 0.15s ease-out,
-        color 0.2s ease;
-      transform-origin: left center;
-    }
-
-    /* sidebar css end */
-
-    /* project css*/
-    /* Container for all cards */
-    /* Grid Container */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      justify-content: center;
-      padding: 40px 20px;
-    }
-
-
-
-
-    /* Individual Card */
-    .project-card {
-      position: relative;
-      cursor: pointer;
-      border-radius: 12px;
-      background-color: #111;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      transform: scale(1);
-      z-index: 1;
-      width: 100%;
-      max-width: 480px;
-      overflow: hidden;
-      display: block;
-      height: auto !important;
-      max-height: none !important;
-      flex-shrink: 1;
-      align-self: flex-start;
-      padding: 12px;
-    }
-
-    /* Project Image */
-    .project-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px 12px 0 0;
-    }
-
-    /* Hidden by default */
-    .project-details {
-      display: none;
-      background-color: #1a1a1a;
-      padding: 20px;
-      border-top: 1px solid #333;
-      color: white;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    /* Show details when active */
-    .project-card.active .project-details {
-      display: block;
-    }
-
-    /* Zoom and glow on focus */
-    .project-card.active {
-      transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(0, 250, 255, 0.25);
-      z-index: 10;
-    }
-
-    /* Dim all others */
-    .project-card.dimmed {
-      opacity: 0.6;
-      filter: blur(0.5px);
-      transform: scale(0.98);
-      z-index: 0;
-    }
-
-    /* GitHub button */
-    .project-details .btn {
-      margin-top: 10px;
-      border-radius: 6px;
-      padding: 6px 16px;
-    }
-
-    /* Fade animation */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* project css end */
-
-    /* back to top button */
-    #backToTop {
-      position: fixed;
-      bottom: 40px;
-      right: 40px;
-      display: none;
-      z-index: 1000;
-      background-color: #00faff;
-      color: #0a0a0a;
-      border: none;
-      border-radius: 50%;
-      width: 50px;
-      height: 50px;
-      font-size: 24px;
-      cursor: pointer;
-      box-shadow: 0 0 12px rgba(0, 250, 255, 0.5);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    #backToTop:hover {
-      transform: scale(1.1);
-      box-shadow: 0 0 16px rgba(0, 250, 255, 0.8);
-    }
-
-    /* Animate in like AOS fade-up */
-    .fade-in-up {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUpIn 0.5s ease forwards;
-    }
-
-    @keyframes fadeUpIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* back to top button end */
-
-    @media (max-width: 768px) {
-      #sidebar-nav {
-        display: none;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shiven Jaiswal · Mechatronics Engineering</title>
+  <meta name="description" content="Shiven Jaiswal — Mechatronics Engineering student at Toronto Metropolitan University and Propulsion Project Lead at Metropolitan Hyperloop. Play with interactive controls and robotics demos.">
+  <meta name="theme-color" content="#0a0812">
+  <meta property="og:title" content="Shiven Jaiswal · Mechatronics Engineering">
+  <meta property="og:description" content="Mechatronics Engineering @ TMU · Propulsion Project Lead @ Metropolitan Hyperloop · Interactive engineering lab.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3ESJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bouncy.css">
 </head>
-
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <nav id="sidebar-nav">
-    <ul>
-      <li><a href="#home" class="nav-link">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#resume" class="nav-link">Resume</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-    </ul>
-  </nav>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="logo" aria-label="Shiven Jaiswal, back to top"><span>SJ</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#lab">The Lab</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Home Section -->
-  <section id="home">
-    <div id="particles-js"></div>
-    <div>
-      <h1>Shiven Jaiswal</h1>
-      <p>
-        <span id="typed-text-wrapper">
-          <span id="typed-text"></span>
-        </span>
-      </p>
-      <div class="social">
-        <ul>
-          <li><a href="https://www.linkedin.com/in/shiven-jaiswal/" target="_blank"><i class="fab fa-linkedin"></i></a>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas id="hero-bg" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <p class="badge"><span class="pulse" aria-hidden="true"></span>Open to Summer 2027 Internships</p>
+        <h1 class="hero-name">Shiven<br><span class="grad">Jaiswal</span></h1>
+        <p class="hero-title">Mechatronics Engineering Student @ <strong>Toronto Metropolitan University</strong><br>Propulsion Project Lead @ <strong>Metropolitan Hyperloop</strong></p>
+        <p class="hero-sub mono">// software · controls · automation · robotics</p>
+        <div class="hero-ctas">
+          <a href="#lab" class="btn btn-primary">Try the Lab <span aria-hidden="true">→</span></a>
+          <a href="#projects" class="btn btn-ghost">View Projects</a>
+          <a href="./Shiven_Jaiswal_Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download Resume</a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="assets/shiven-pfp.jpg" alt="Portrait of Shiven Jaiswal" width="320" height="320" loading="lazy">
+        </div>
+        <div class="reveal">
+          <p class="eyebrow mono">01 / about</p>
+          <h2>Building where code meets hardware.</h2>
+          <p class="lead">I'm a Mechatronics Engineering student at Toronto Metropolitan University. I like working where software, controls and mechanical design meet. I'm the Propulsion Project Lead at Metropolitan Hyperloop, I've worked on automation and controls in industry, and I grew up in robotics, first as a VEX team captain and later as a coach.</p>
+          <p>Scroll down to <a href="#lab">the Lab</a> to try some of the ideas I work with: PID loops, odometry, inverse kinematics, path planning and more. Everything runs live in your browser.</p>
+          <ul class="facts">
+            <li><span class="mono">edu</span>B.Eng. Mechatronics, TMU · Sept 2024 – May 2029</li>
+            <li><span class="mono">now</span>Propulsion Project Lead, Metropolitan Hyperloop</li>
+            <li><span class="mono">seeking</span>Summer 2027: Software, Automation, Robotics, Controls, Embedded</li>
+            <li><span class="mono">where</span>Brampton / Toronto, ON · Toronto / GTA / Canada / Remote · can relocate</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB -->
+    <section class="section lab" id="lab">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow mono">02 / the lab</p>
+          <h2>Interactive Playground</h2>
+          <p class="lead">Don't just read about it. Tune a PID loop, drive a robot, plan a path. Every demo here is a live simulation.</p>
+        </div>
+
+        <div class="lab-tabs reveal" role="tablist" aria-label="Lab demos">
+          <button role="tab" id="tab-pid" aria-controls="panel-pid" aria-selected="true" data-demo="pid">PID Tuner</button>
+          <button role="tab" id="tab-odom" aria-controls="panel-odom" aria-selected="false" tabindex="-1" data-demo="odom">Odometry</button>
+          <button role="tab" id="tab-ik" aria-controls="panel-ik" aria-selected="false" tabindex="-1" data-demo="ik">Robot Arm IK</button>
+          <button role="tab" id="tab-astar" aria-controls="panel-astar" aria-selected="false" tabindex="-1" data-demo="astar">A* Path</button>
+          <button role="tab" id="tab-hyper" aria-controls="panel-hyper" aria-selected="false" tabindex="-1" data-demo="hyper">Hyperloop Pod</button>
+          <button role="tab" id="tab-line" aria-controls="panel-line" aria-selected="false" tabindex="-1" data-demo="line">Line Follower</button>
+          <button role="tab" id="tab-plc" aria-controls="panel-plc" aria-selected="false" tabindex="-1" data-demo="plc">PLC Logic</button>
+          <button role="tab" id="tab-motor" aria-controls="panel-motor" aria-selected="false" tabindex="-1" data-demo="motor">DC Motor</button>
+        </div>
+
+        <div class="lab-stage reveal">
+          <!-- PID -->
+          <div class="lab-panel" role="tabpanel" id="panel-pid" aria-labelledby="tab-pid">
+            <div class="panel-head">
+              <h3>PID Controller Simulator</h3>
+              <p>Plant: a damped second-order system, <span class="mono">x″ = u − 3x′ − 2x</span>. Change the gains and watch the step response. Too much P or I makes it oscillate, and D calms it down.</p>
+            </div>
+            <canvas class="lab-canvas" id="pid-canvas" role="img" aria-label="Graph of setpoint versus system response over time"></canvas>
+            <div class="controls">
+              <label class="ctl"><span>Kp <output id="pid-kp-v"></output></span><input type="range" id="pid-kp" min="0" max="60" step="0.5" value="30"></label>
+              <label class="ctl"><span>Ki <output id="pid-ki-v"></output></span><input type="range" id="pid-ki" min="0" max="30" step="0.5" value="10"></label>
+              <label class="ctl"><span>Kd <output id="pid-kd-v"></output></span><input type="range" id="pid-kd" min="0" max="15" step="0.1" value="6"></label>
+              <label class="ctl"><span>Setpoint <output id="pid-sp-v"></output></span><input type="range" id="pid-sp" min="10" max="90" step="1" value="60"></label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-primary" id="pid-start">Start</button>
+              <button class="btn btn-sm btn-ghost" id="pid-reset">Reset</button>
+              <span class="divider" aria-hidden="true"></span>
+              <span class="row-label">Presets</span>
+              <button class="btn btn-sm chip" data-pid-preset="under">Underdamped</button>
+              <button class="btn btn-sm chip" data-pid-preset="tuned">Well-Tuned</button>
+              <button class="btn btn-sm chip" data-pid-preset="over">Overdamped</button>
+            </div>
+            <div class="readouts" aria-live="polite">
+              <div class="ro"><span class="ro-l">Overshoot</span><span class="ro-v" id="pid-os">—</span></div>
+              <div class="ro"><span class="ro-l">Settling (2%)</span><span class="ro-v" id="pid-ts">—</span></div>
+              <div class="ro"><span class="ro-l">Rise time</span><span class="ro-v" id="pid-tr">—</span></div>
+              <div class="ro"><span class="ro-l">Error now</span><span class="ro-v" id="pid-err">—</span></div>
+            </div>
+          </div>
+
+          <!-- ODOMETRY -->
+          <div class="lab-panel" role="tabpanel" id="panel-odom" aria-labelledby="tab-odom" hidden>
+            <div class="panel-head">
+              <h3>Odometry Visualizer</h3>
+              <p>A differential-drive robot works out where it is from its wheel encoders alone. Turn on encoder error and the estimate (purple) drifts away from the true pose (ghost) over time.</p>
+            </div>
+            <canvas class="lab-canvas" id="odom-canvas" role="img" aria-label="Top-down view of a robot driving a path with its trail"></canvas>
+            <div class="btn-row">
+              <span class="row-label">Path</span>
+              <button class="btn btn-sm chip active" data-odom-path="square">Square</button>
+              <button class="btn btn-sm chip" data-odom-path="circle">Circle</button>
+              <button class="btn btn-sm chip" data-odom-path="eight">Figure-8</button>
+              <button class="btn btn-sm chip" data-odom-path="random">Random</button>
+              <span class="divider" aria-hidden="true"></span>
+              <button class="btn btn-sm btn-primary" id="odom-play">Pause</button>
+              <button class="btn btn-sm btn-ghost" id="odom-reset">Reset</button>
+              <label class="check"><input type="checkbox" id="odom-noise"> Encoder error</label>
+            </div>
+            <div class="readouts" aria-live="off">
+              <div class="ro"><span class="ro-l">x</span><span class="ro-v" id="odom-x">—</span></div>
+              <div class="ro"><span class="ro-l">y</span><span class="ro-v" id="odom-y">—</span></div>
+              <div class="ro"><span class="ro-l">Heading θ</span><span class="ro-v" id="odom-th">—</span></div>
+              <div class="ro"><span class="ro-l">Wheels L / R</span><span class="ro-v" id="odom-w">—</span></div>
+              <div class="ro"><span class="ro-l">Drift</span><span class="ro-v" id="odom-drift">—</span></div>
+            </div>
+          </div>
+
+          <!-- IK -->
+          <div class="lab-panel" role="tabpanel" id="panel-ik" aria-labelledby="tab-ik" hidden>
+            <div class="panel-head">
+              <h3>2-Link Robotic Arm: Inverse Kinematics</h3>
+              <p>Click or drag anywhere to set a target. The arm solves for the joint angles θ1 and θ2 analytically and moves to reach it.</p>
+            </div>
+            <canvas class="lab-canvas grab" id="ik-canvas" role="img" aria-label="Two-link robot arm following a target point"></canvas>
+            <div class="btn-row">
+              <label class="check"><input type="checkbox" id="ik-ws" checked> Show workspace</label>
+              <label class="check"><input type="checkbox" id="ik-elbow"> Elbow down</label>
+              <span class="divider" aria-hidden="true"></span>
+              <button class="btn btn-sm btn-ghost" id="ik-auto">Auto demo</button>
+            </div>
+            <div class="readouts" aria-live="off">
+              <div class="ro"><span class="ro-l">θ1 (shoulder)</span><span class="ro-v" id="ik-t1">—</span></div>
+              <div class="ro"><span class="ro-l">θ2 (elbow)</span><span class="ro-v" id="ik-t2">—</span></div>
+              <div class="ro"><span class="ro-l">End effector x</span><span class="ro-v" id="ik-x">—</span></div>
+              <div class="ro"><span class="ro-l">End effector y</span><span class="ro-v" id="ik-y">—</span></div>
+              <div class="ro"><span class="ro-l">Target</span><span class="ro-v" id="ik-reach">—</span></div>
+            </div>
+          </div>
+
+          <!-- A* -->
+          <div class="lab-panel" role="tabpanel" id="panel-astar" aria-labelledby="tab-astar" hidden>
+            <div class="panel-head">
+              <h3>A* Path Planning</h3>
+              <p>Click or drag on the grid to draw walls. Drag the <span class="tag tag-green">start</span> and <span class="tag tag-pink">goal</span> around, then hit Find Path to watch A* search.</p>
+            </div>
+            <canvas class="lab-canvas grid-canvas" id="astar-canvas" role="img" aria-label="Grid with walls where A star search finds a path"></canvas>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-primary" id="astar-find">Find Path</button>
+              <button class="btn btn-sm btn-ghost" id="astar-clear">Clear Walls</button>
+              <button class="btn btn-sm btn-ghost" id="astar-maze">Random Maze</button>
+              <label class="ctl ctl-inline"><span>Speed <output id="astar-speed-v"></output></span><input type="range" id="astar-speed" min="1" max="40" step="1" value="6"></label>
+            </div>
+            <div class="readouts" aria-live="polite">
+              <div class="ro"><span class="ro-l">Status</span><span class="ro-v" id="astar-status">Ready</span></div>
+              <div class="ro"><span class="ro-l">Nodes visited</span><span class="ro-v" id="astar-visited">0</span></div>
+              <div class="ro"><span class="ro-l">Path length</span><span class="ro-v" id="astar-len">—</span></div>
+            </div>
+          </div>
+
+          <!-- HYPERLOOP -->
+          <div class="lab-panel" role="tabpanel" id="panel-hyper" aria-labelledby="tab-hyper" hidden>
+            <div class="panel-head">
+              <h3>Hyperloop Pod Acceleration</h3>
+              <p>A simplified pod model, <span class="mono">a = (F<sub>thrust</sub> − c·v²) / m</span>. More thrust and less mass give faster launches, and aerodynamic drag sets the top speed.</p>
+            </div>
+            <canvas class="lab-canvas" id="hyper-tube" role="img" aria-label="Animated pod moving through a tube"></canvas>
+            <div class="plot-pair">
+              <canvas class="lab-canvas" id="hyper-speed" role="img" aria-label="Pod speed over time"></canvas>
+              <canvas class="lab-canvas" id="hyper-dist" role="img" aria-label="Pod distance over time"></canvas>
+            </div>
+            <div class="controls">
+              <label class="ctl"><span>Thrust <output id="hyper-f-v"></output></span><input type="range" id="hyper-f" min="1" max="20" step="0.5" value="6"></label>
+              <label class="ctl"><span>Pod mass <output id="hyper-m-v"></output></span><input type="range" id="hyper-m" min="150" max="2000" step="10" value="450"></label>
+              <label class="ctl"><span>Drag coeff. c <output id="hyper-c-v"></output></span><input type="range" id="hyper-c" min="0.2" max="8" step="0.1" value="1.5"></label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-primary" id="hyper-start">Launch</button>
+              <button class="btn btn-sm btn-ghost" id="hyper-reset">Reset</button>
+            </div>
+            <div class="readouts" aria-live="polite">
+              <div class="ro"><span class="ro-l">Speed</span><span class="ro-v" id="hyper-v">—</span></div>
+              <div class="ro"><span class="ro-l">Top speed</span><span class="ro-v" id="hyper-top">—</span></div>
+              <div class="ro"><span class="ro-l">0–100 km/h</span><span class="ro-v" id="hyper-0100">—</span></div>
+              <div class="ro"><span class="ro-l">Distance</span><span class="ro-v" id="hyper-d">—</span></div>
+            </div>
+          </div>
+
+          <!-- LINE FOLLOWER -->
+          <div class="lab-panel" role="tabpanel" id="panel-line" aria-labelledby="tab-line" hidden>
+            <div class="panel-head">
+              <h3>Line Follower Bot</h3>
+              <p>A proportional steering controller reads a sensor mounted ahead of the bot. With too little gain it can't make the turns, and with too much it wobbles. Find the range where it stays on the line.</p>
+            </div>
+            <canvas class="lab-canvas" id="line-canvas" role="img" aria-label="Top-down track with a small robot following a curved line"></canvas>
+            <div class="controls">
+              <label class="ctl"><span>Speed <output id="line-speed-v"></output></span><input type="range" id="line-speed" min="40" max="220" step="5" value="140"></label>
+              <label class="ctl"><span>Steering gain Kp <output id="line-kp-v"></output></span><input type="range" id="line-kp" min="0.005" max="0.25" step="0.005" value="0.08"></label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-primary" id="line-play">Pause</button>
+              <button class="btn btn-sm btn-ghost" id="line-reset">Reset</button>
+            </div>
+            <div class="readouts" aria-live="off">
+              <div class="ro"><span class="ro-l">Time on line</span><span class="ro-v" id="line-score">—</span></div>
+              <div class="ro"><span class="ro-l">Line error</span><span class="ro-v" id="line-err">—</span></div>
+              <div class="ro"><span class="ro-l">Laps</span><span class="ro-v" id="line-laps">0</span></div>
+              <div class="ro"><span class="ro-l">Status</span><span class="ro-v" id="line-status">—</span></div>
+            </div>
+          </div>
+
+          <!-- PLC -->
+          <div class="lab-panel" role="tabpanel" id="panel-plc" aria-labelledby="tab-plc" hidden>
+            <div class="panel-head">
+              <h3>PLC Ladder Logic Playground</h3>
+              <p>A classic start/stop seal-in circuit driving a conveyor. Press the inputs and watch each rung light up as power flows through it, rescanned every frame like a real PLC.</p>
+            </div>
+            <div class="plc">
+              <div class="plc-io">
+                <p class="row-label">Inputs</p>
+                <button class="plc-btn" id="plc-start" aria-pressed="false"><span class="led"></span>START <small>momentary · NO</small></button>
+                <button class="plc-btn stop" id="plc-stop" aria-pressed="false"><span class="led"></span>STOP <small>momentary · NC</small></button>
+                <button class="plc-btn" id="plc-sensor" aria-pressed="false"><span class="led"></span>SENSOR <small>part detected</small></button>
+              </div>
+              <div class="ladder" id="plc-ladder" aria-label="Ladder logic diagram"></div>
+              <div class="plc-io">
+                <p class="row-label">Outputs</p>
+                <div class="plc-out" id="plc-out-motor"><span class="led"></span>MOTOR</div>
+                <div class="plc-out" id="plc-out-conv"><span class="led"></span>CONVEYOR</div>
+                <div class="plc-out" id="plc-out-light"><span class="led"></span>LIGHT</div>
+              </div>
+            </div>
+            <canvas class="lab-canvas" id="plc-canvas" role="img" aria-label="Conveyor belt animation"></canvas>
+          </div>
+
+          <!-- MOTOR -->
+          <div class="lab-panel" role="tabpanel" id="panel-motor" aria-labelledby="tab-motor" hidden>
+            <div class="panel-head">
+              <h3>DC Motor Playground</h3>
+              <p>A brushed DC motor model: back-EMF, winding resistance and rotor inertia. Increase the voltage to spin it faster, and add load torque to drag it down. Load it past stall torque and it stops.</p>
+            </div>
+            <div class="plot-pair motor-pair">
+              <canvas class="lab-canvas" id="motor-rotor" role="img" aria-label="Spinning motor rotor"></canvas>
+              <canvas class="lab-canvas" id="motor-plot" role="img" aria-label="Motor RPM over time"></canvas>
+            </div>
+            <div class="controls">
+              <label class="ctl"><span>Voltage <output id="motor-v-v"></output></span><input type="range" id="motor-v" min="0" max="24" step="0.5" value="12"></label>
+              <label class="ctl"><span>Load torque <output id="motor-l-v"></output></span><input type="range" id="motor-l" min="0" max="1.5" step="0.01" value="0.1"></label>
+            </div>
+            <div class="readouts" aria-live="off">
+              <div class="ro"><span class="ro-l">Speed</span><span class="ro-v" id="motor-rpm">—</span></div>
+              <div class="ro"><span class="ro-l">Current</span><span class="ro-v" id="motor-i">—</span></div>
+              <div class="ro"><span class="ro-l">Motor torque</span><span class="ro-v" id="motor-t">—</span></div>
+              <div class="ro"><span class="ro-l">Status</span><span class="ro-v" id="motor-status">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow mono">03 / projects</p>
+          <h2>Things I've built &amp; worked on</h2>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12h13M12 6l6 6-6 6"/><circle cx="20" cy="12" r="1.5"/></svg>
+            </div>
+            <h3>Hyperloop Propulsion</h3>
+            <p class="card-role mono">Propulsion Project Lead · Metropolitan Hyperloop</p>
+            <p>Leading propulsion for the team's pod, focused on linear induction motor (LIM) propulsion, with design work in SOLIDWORKS, COMSOL and FEA.</p>
+            <ul class="tags"><li>LIM</li><li>SOLIDWORKS</li><li>COMSOL</li><li>FEA</li></ul>
+            <button class="card-link" data-open-demo="hyper">Try the pod sim →</button>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 17c3 0 3-10 6-10s3 7 6 7 3-4 6-4h2"/></svg>
+            </div>
+            <h3>PID Control Algorithms</h3>
+            <p class="card-role mono">C++ · Python</p>
+            <p>Tuning and implementing PID control loops in C++ and Python.</p>
+            <ul class="tags"><li>C++</li><li>Python</li><li>Controls</li></ul>
+            <button class="card-link" data-open-demo="pid">Tune a PID loop →</button>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.5"/></svg>
+            </div>
+            <h3>Odometry-Based Navigation</h3>
+            <p class="card-role mono">Robotics · Localization</p>
+            <p>Estimating a robot's pose from wheel encoder odometry.</p>
+            <ul class="tags"><li>Odometry</li><li>Encoders</li><li>Pose estimation</li></ul>
+            <button class="card-link" data-open-demo="odom">Drive the robot →</button>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h3M7 12h6"/></svg>
+            </div>
+            <h3>Automation &amp; Controls @ Matalco</h3>
+            <p class="card-role mono">Engineering Summer Student</p>
+            <ul class="card-list">
+              <li>PLC / SCADA troubleshooting</li>
+              <li>KEYENCE IV4 machine vision on a production saw line</li>
+              <li>ProSoft module linking equipment to a ControlLogix PLC</li>
+              <li>Worked across 6+ equipment types</li>
+              <li>Wrote 4 types of technical documents</li>
+            </ul>
+            <ul class="tags"><li>PLC</li><li>SCADA</li><li>Machine vision</li><li>ControlLogix</li></ul>
+            <button class="card-link" data-open-demo="plc">Play with ladder logic →</button>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg>
+            </div>
+            <h3>Website Development</h3>
+            <p class="card-role mono">Taylor'd Ergonomics · MR. Studios</p>
+            <p>Built Taylor'd Ergonomics' website end to end: frontend, backend and SEO. Before that, I was a Web Developer Intern at MR. Studios.</p>
+            <ul class="tags"><li>Frontend</li><li>Backend</li><li>SEO</li><li>WordPress</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow mono">04 / experience</p>
+          <h2>Experience</h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <span class="tl-dot now" aria-hidden="true"></span>
+            <p class="tl-date mono">Nov 2025 – Present</p>
+            <h3>Propulsion Project Lead</h3>
+            <p class="tl-org">Metropolitan Hyperloop</p>
           </li>
-          <li><a href="https://github.com/06Shiven" target="_blank"><i class="fab fa-github"></i></a></li>
-        </ul>
+          <li class="tl-item reveal">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date mono">May – Aug 2026</p>
+            <h3>Engineering Summer Student, Automation &amp; Controls</h3>
+            <p class="tl-org">Matalco Inc. · Brampton</p>
+            <ul>
+              <li>PLC/SCADA troubleshooting</li>
+              <li>KEYENCE IV4 machine vision on a production saw line</li>
+              <li>ProSoft module linking equipment to a ControlLogix PLC</li>
+            </ul>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date mono">Mar – May 2026</p>
+            <h3>Mechanical Design Team Lead</h3>
+            <p class="tl-org">MARS Competition Team · TMU</p>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date mono">May – Aug 2025</p>
+            <h3>Software Engineer / Website Developer</h3>
+            <p class="tl-org">Taylor'd Ergonomics · Cambridge (Hybrid)</p>
+            <ul><li>End-to-end frontend, backend and SEO</li></ul>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date mono">Jun – Sep 2024</p>
+            <h3>Web Developer Intern</h3>
+            <p class="tl-org">MR. Studios</p>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date mono">Jun 2017 – Mar 2024</p>
+            <h3>Team Captain, later Coach</h3>
+            <p class="tl-org">Brampton Robotics</p>
+            <ul>
+              <li>4× VEX World Championship finalist</li>
+              <li>3× provincial championships</li>
+            </ul>
+          </li>
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section id="about" data-aos="fade-up" data-aos-offset="500">
-    <img src="img/shiven-pfp.jpg" alt="Shiven Jaiswal" class="rounded-circle mb-4" />
-    <h2>About Me</h2>
-    <div class="container">
-      <p>I’m a 19-year-old engineering student specialising in backend systems, robotics algorithms, and applied AI. I
-        served as Team Captain of <strong>Brampton Robotics Team 11400X</strong> and as a programmer for <strong>Team
-          1104X</strong>. I developed odometry-based navigation systems to enable high-precision autonomous routines
-        during competitions. I also designed and tuned custom PID controllers for drive control, arm mechanisms, and
-        trajectory following, optimising performance across a range of dynamic environments.</p>
-      <p>My leadership involved architecting modular subsystems, writing efficient autonomous logic, and mentoring team
-        members through iterative design, system debugging, and match-day strategy. This contributed to four VEX Worlds
-        Finals qualifications and consistent top-tier provincial performance.</p>
-      <p>I also interned at <strong>MR. STUDIOS</strong>, where I worked on backend automation tools, built
-        CRM-integrated real estate landing pages, and deployed asynchronous scripts to streamline internal marketing
-        workflows.</p>
-      <p><strong>Current:</strong> Building reinforcement learning agents, embedded AI platforms, and scalable backend
-        systems. I’m driven by a passion for intelligent automation, control theory, and human-AI interaction.</p>
-    </div>
-  </section>
-
-  <!-- Resume Section -->
-  <section id="resume">
-    <div class="resume-page timeline-item" data-aos="fade-up" data-aos-offset="150">
-      <h5 class="text-info">2024 – Present</h5>
-      <h2>Undergraduate Engineering – Toronto Metropolitan University</h2>
-      <p>Currently pursuing a Bachelor of Engineering in Mechatronics. Focused on robotics, control systems, and AI
-        integration.</p>
-    </div>
-
-    <div class="resume-page timeline-item" data-aos="fade-up" data-aos-offset="150">
-      <h5 class="text-info">2019 – 2024</h5>
-      <h2>Team Captain – Brampton Robotics</h2>
-      <p>Led VEX teams 11400X and 1104X through 4 World Finalist appearances. Built autonomous navigation and PID
-        systems.</p>
-    </div>
-
-    <div class="resume-page timeline-item" data-aos="fade-up" data-aos-offset="150">
-      <h5 class="text-info">2023</h5>
-      <h2>Backend Intern – MR. STUDIOS</h2>
-      <p>Automated real estate pipelines with CRM integration. Developed backend scripts to streamline client onboarding
-        and marketing flows.</p>
-    </div>
-
-    <div class="resume-page timeline-item" data-aos="fade-up" data-aos-offset="150">
-      <h5 class="text-info">2020 – Present</h5>
-      <h2>Freelance Developer</h2>
-      <p>Built AI-powered desktop tools, Python-based game engines, and secure management apps with strong UI/UX
-        principles.</p>
-    </div>
-
-    <div class="resume-page text-center" data-aos="fade-up" data-aos-offset="150">
-      <a href="resume/Shiven_Jaiswal_Resume.pdf" download="Shiven_Jaiswal_Resume.pdf" class="btn btn-outline-info">
-        <i class="fas fa-download"></i> Download Full Resume
-      </a>
-    </div>
-  </section>
-
-  <style>
-    #resume {
-      width: 100%;
-      padding: 100px 20px;
-    }
-
-    .resume-page {
-      max-width: 900px;
-      margin: 0 auto 80px auto;
-      padding-left: 30px;
-      border-left: 3px solid #00faff;
-      position: relative;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -9px;
-      top: 20px;
-      width: 16px;
-      height: 16px;
-      background-color: #00faff;
-      border-radius: 50%;
-    }
-  </style>
-
-
-
-
-
-
-  <!-- Projects Section -->
-  <section id="projects" data-aos="fade-up" data-aos-offset="300">
-    <h2>Projects</h2>
-    <div class="project-grid">
-      <!-- Project Card Template -->
-      <div class="project-card" onclick="toggleCard(this)">
-        <img src="img/jarvis.png" alt="JARVIS" class="project-img">
-        <div class="project-details">
-          <h5>J.A.R.V.I.S</h5>
-          <p>Desktop virtual assistant with voice commands and animated interface.</p>
-          <a href="https://github.com/06Shiven/J.A.R.V.I.S" target="_blank" class="btn btn-outline-light">GitHub</a>
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow mono">05 / skills</p>
+          <h2>Toolbox</h2>
+        </div>
+        <div class="skills">
+          <div class="skill-group reveal">
+            <h3>Languages</h3>
+            <ul class="pills"><li>C++</li><li>Python</li><li>Java</li><li>JavaScript</li><li>HTML/CSS</li><li>Lua / Luau</li><li>MATLAB</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Tools &amp; Platforms</h3>
+            <ul class="pills"><li>Git/GitHub</li><li>VS Code</li><li>SOLIDWORKS</li><li>AutoCAD</li><li>COMSOL</li><li>Rockwell Studio 5000</li><li>PLCs / SCADA</li><li>VEXcode</li><li>WordPress</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Professional</h3>
+            <ul class="pills"><li>Leadership</li><li>Technical Documentation</li><li>Troubleshooting</li><li>Mentoring/Coaching</li><li>Lockout-Tagout Safety</li><li>Client Communication</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Spoken Languages</h3>
+            <ul class="pills"><li>English (Fluent)</li><li>Hindi</li><li>Gujarati (spoken)</li><li>French</li></ul>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card" onclick="toggleCard(this)">
-        <img src="img/DeepLearnAI.gif" alt="Q-learning-Maze-Solver" class="project-img">
-        <div class="project-details">
-          <h5>Q-learning-Maze-Solver</h5>
-          <p>Real-time Q-learning AI that solves dynamically generated mazes using Python and Pygame.</p>
-          <a href="https://github.com/06Shiven/Q-learning-Maze-Solver" target="_blank" class="btn btn-outline-light">GitHub</a>
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container contact-inner reveal">
+        <p class="badge"><span class="pulse" aria-hidden="true"></span>Open to Summer 2027 Internships</p>
+        <h2>Let's build something.</h2>
+        <p class="lead">I'm looking for Summer 2027 internships in Software, Automation, Robotics, Controls or Embedded, in Toronto, the GTA, anywhere in Canada or remote. I'm happy to relocate.</p>
+        <div class="hero-ctas center">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/shiven-jaiswal" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/06Shiven" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="./Shiven_Jaiswal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </div>
-      </div>
 
-      <div class="project-card" onclick="toggleCard(this)">
-        <img src="img/File Manager.png" alt="File Manager" class="project-img">
-        <div class="project-details">
-          <h5>File Manager</h5>
-          <p>A desktop document organizer with secure password locking, search, and file categorization.</p>
-          <a href="https://github.com/06Shiven/File-Manager" target="_blank" class="btn btn-outline-light">GitHub</a>
-        </div>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <p class="form-title">Or send me a message</p>
+          <div class="form-row">
+            <label class="field">
+              <span>Name <em aria-hidden="true">*</em></span>
+              <input type="text" name="name" id="cf-name" autocomplete="name" required maxlength="120">
+              <small class="field-err" id="cf-name-err" aria-live="polite"></small>
+            </label>
+            <label class="field">
+              <span>Email <em aria-hidden="true">*</em></span>
+              <input type="email" name="email" id="cf-email" autocomplete="email" required maxlength="200">
+              <small class="field-err" id="cf-email-err" aria-live="polite"></small>
+            </label>
+          </div>
+          <label class="field">
+            <span>Subject <i>(optional)</i></span>
+            <input type="text" name="_subject" id="cf-subject" maxlength="200">
+          </label>
+          <label class="field">
+            <span>Message <em aria-hidden="true">*</em></span>
+            <textarea name="message" id="cf-message" rows="5" required maxlength="5000"></textarea>
+            <small class="field-err" id="cf-message-err" aria-live="polite"></small>
+          </label>
+          <!-- honeypot: real visitors never see or fill this -->
+          <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary" id="cf-send">Send message</button>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="form-note" id="cf-note" hidden>Send the draft from your email app, or contact me on LinkedIn.</p>
+        </form>
       </div>
+    </section>
+  </main>
 
-      <div class="project-card" onclick="toggleCard(this)">
-        <img src="img/DiceRoller.png" alt="Dice Roll Predictor AI" class="project-img">
-        <div class="project-details">
-          <h5>Dice Roll Predictor AI</h5>
-          <p>Simulates and analyzes random dice rolls using predictive modeling and JSON logging.</p>
-          <a href="https://github.com/06Shiven/Dice-Roll-Predictor" target="_blank" class="btn btn-outline-light">GitHub</a>
-        </div>
-      </div>
-
-      <div class="project-card" onclick="toggleCard(this)">
-        <img src="img/flappybird.gif" alt="FlappyBirdNEAT-AI" class="project-img">
-        <div class="project-details">
-          <h5>FlappyBirdNEAT-AI</h5>
-          <p>AI that learns to play Flappy Bird via neuroevolution (NEAT algorithm) with memory retention.</p>
-          <a href="https://github.com/06Shiven/FlappyBirdNEAT-AI" target="_blank" class="btn btn-outline-light">GitHub</a>
-        </div>
-      </div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Shiven Jaiswal · Brampton / Toronto, ON</p>
+      <p class="mono">Built with plain HTML, CSS &amp; Canvas. No frameworks.</p>
     </div>
-  </section>
+  </footer>
 
-  <style>
-    .project-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 32px;
-      padding: 40px 20px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 100%;
-      max-width: 360px;
-      background: #111;
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
-    }
-
-    .project-card.active {
-      transform: scale(1.3);
-      box-shadow: 0 0 30px rgba(0, 250, 255, 0.25);
-      z-index: 10;
-    }
-
-    .project-card.dimmed {
-      opacity: 0.3;
-      transform: scale(0.9) translateY(20px);
-      z-index: 0;
-    }
-
-    .project-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px 12px 0 0;
-      padding: 12px;
-    }
-
-    .project-details {
-      display: none;
-      background-color: #1a1a1a;
-      padding: 20px;
-      border-top: 1px solid #333;
-      color: white;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    .project-card.active .project-details {
-      display: block;
-    }
-
-    .project-details .btn {
-      margin-top: 10px;
-      border-radius: 6px;
-      padding: 6px 16px;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
-
-
-
-
-  <!-- JS Scripts -->
-  <script src="js/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.21/bundled/lenis.min.js">
-
-  </script>
-
-  <script>
-      AOS.init({
-        duration: 1000,
-        once: false,
-        mirror: true,
-        easing: 'ease-in-out',
-        anchorPlacement: 'top-bottom'
-      });
-
-     // Particles.js
-    tsParticles.load("particles-js", {
-      particles: {
-        number: {value: 120, density: {enable: true, value_area: 600}},
-        color: {value: "#00faff"},
-        shape: {
-          type: "char",
-          character: {
-            value: ["{", "}", "(", ")", ";", "=", ">", "+", "-", "*", "/", "int", "if", "else", "return"],
-            font: "Fira Code",
-            style: "",
-            weight: "400"
-          }
-        },
-        opacity: {value: 0.6, random: true},
-        size: {value: 14, random: true},
-        move: {enable: true, speed: 2},
-        line_linked: {enable: false}
-      },
-      interactivity: {
-        detect_on: "canvas",
-        events: {onhover: {enable: true, mode: "repulse"}, resize: true},
-        modes: {repulse: {distance: 100, duration: 0.4}}
-      },
-      retina_detect: true
-    });
-
-    new Typed("#typed-text", {
-      strings: [
-        "Web & AI Developer",
-        "Engineering Student",
-        "Robotics Enthusiast",
-        "Systems Builder",
-        "Backend Developer"
-      ],
-      typeSpeed: 60,
-      backSpeed: 30,
-      backDelay: 2000,
-      loop: true,
-      showCursor: false
-    });
-
-    const lenis = new Lenis({
-      duration: 0.4,     // slower scroll duration //changed from 1.2 to 2.5
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // smoother easing
-      smooth: true
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-  </script>
-
-  <!-- Back to Top Button -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const backToTopBtn = document.getElementById("backToTop");
-      let isVisible = false;
-
-      // Scroll trigger
-      window.addEventListener("scroll", () => {
-        const shouldShow = window.scrollY > window.innerHeight / 2;
-
-        if (shouldShow && !isVisible) {
-          backToTopBtn.style.display = "block";
-          backToTopBtn.classList.remove("fade-in-up"); // reset animation
-          void backToTopBtn.offsetWidth; // force reflow
-          backToTopBtn.classList.add("fade-in-up");
-          isVisible = true;
-        } else if (!shouldShow && isVisible) {
-          backToTopBtn.style.display = "none";
-          isVisible = false;
-        }
-      });
-
-      // Smooth scroll to top
-      backToTopBtn.addEventListener("click", () => {
-        lenis.scrollTo(0, { duration: 1.2, easing: (t) => t });
-      });
-    });
-  </script>
-
-
-
-
-  <!-- Javascript Sidebar Start Script -->
-  <script>
-    const sections = document.querySelectorAll("section");
-    const navLinks = document.querySelectorAll("#sidebar-nav a");
-
-
-    function updateSidebarScale() {
-      const centerY = window.innerHeight / 2;
-
-      sections.forEach((section, i) => {
-        const rect = section.getBoundingClientRect();
-        const sectionCenter = rect.top + rect.height / 2;
-
-        // Distance from viewport center
-        const distance = Math.abs(centerY - sectionCenter);
-
-        // Convert distance into scale (closer = larger)
-        let scale = Math.max(1, 2 - distance / centerY); // max 2x, min 1x
-        scale = Math.min(scale, 2); // cap at 2x
-
-        // Apply scaling to corresponding sidebar link
-        navLinks[i].style.transform = `scale(${scale})`;
-
-        // Optional: change color when closest
-        navLinks[i].style.color = scale > 1.5 ? "#00faff" : "#888";
-        navLinks[i].style.fontWeight = scale > 1.3 ? "900" : "bold";
-      });
-    }
-
-    window.addEventListener("scroll", updateSidebarScale);
-    window.addEventListener("load", updateSidebarScale);
-  </script>
-
-  <!-- Javascript Sidebar End Script -->
-  <script>
-    function toggleCard(card) {
-      const allCards = document.querySelectorAll('.project-card');
-
-      // If clicked card is already active, close it
-      if (card.classList.contains('active')) {
-        card.classList.remove('active');
-        allCards.forEach(c => c.classList.remove('dimmed'));
-        return;
-      }
-
-      // Reset all cards
-      allCards.forEach(c => {
-        c.classList.remove('active');
-        c.classList.add('dimmed');
-      });
-
-      // Activate clicked card
-      card.classList.add('active');
-      card.classList.remove('dimmed');
-    }
-  </script>
-  <button id="backToTop">↑</button>
-
-
-
-
+  <script src="js/main.js" defer></script>
+  <script src="js/bouncy.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/lab/core.js" defer></script>
+  <script src="js/lab/pid.js" defer></script>
+  <script src="js/lab/odometry.js" defer></script>
+  <script src="js/lab/ik.js" defer></script>
+  <script src="js/lab/astar.js" defer></script>
+  <script src="js/lab/hyperloop.js" defer></script>
+  <script src="js/lab/linefollower.js" defer></script>
+  <script src="js/lab/plc.js" defer></script>
+  <script src="js/lab/motor.js" defer></script>
+  <script src="js/lab/boot.js" defer></script>
 </body>
-
 </html>
