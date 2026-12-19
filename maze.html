@@ -17,7 +17,14 @@
     <h1>Q-learning maze solver</h1>
     <p class="lead">I built a maze generator and a live heatmap to see how three agents learn routes through trial and error.</p>
     <ul class="tags"><li>Python</li><li>Pygame</li><li>Q-learning</li></ul>
-    <figure><img width="760" height="400" loading="lazy" src="assets/maze.svg" alt="Grid maze with a highlighted route between two endpoints"><figcaption>Concept illustration · Grid maze with a highlighted route between two endpoints</figcaption></figure>
+    <section id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Train a maze agent</h2>
+      <p>This browser demo trains one agent on a fixed maze. Each batch gives it 25 attempts. Follow the cyan route to see where its learned choices take it from S toward G.</p>
+      <canvas id="maze-grid" width="520" height="280" style="width:100%;height:auto" aria-label="Training maze with start, goal and learned route"></canvas>
+      <div class="hero-ctas"><button class="btn btn-primary" id="train">Train 25 episodes</button><button class="btn btn-ghost" id="reset">Reset learning</button></div>
+      <p id="result" role="status"></p>
+    </section>
+    <script defer src="js/maze-trainer.js"></script>
     <h2>Building the maze</h2>
     <p>I used recursive backtracking to carve connected passages and chose the farthest reachable cell as the goal. The grid scales to fit the display, so I can change the maze dimensions without changing the window layout.</p>
     <h2>Watching the agents learn</h2>

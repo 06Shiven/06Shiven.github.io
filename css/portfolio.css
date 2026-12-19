@@ -17,7 +17,7 @@
 .machine:not(.ready) {aspect-ratio:1.02;display:grid;align-items:center}
 .machine:not(.ready) img {border-radius:50%;mask-image:radial-gradient(ellipse,black 42%,transparent 72%)}
 .about-photo img {height:auto}
-#projects,#achievements {border-block:1px solid var(--border);background:linear-gradient(125deg,#15102a,#0d0b18 70%)}
+#projects {border-block:1px solid var(--border);background:linear-gradient(125deg,#15102a,#0d0b18 70%)}
 .card {background:#131025;padding:22px}
 .drawing {display:block;margin:-22px -22px 20px;overflow:hidden;border-bottom:1px solid var(--border)}
 .drawing img,.story img {width:100%;height:auto}
@@ -41,11 +41,6 @@
   .plot-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
   .motor-pair {grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 }
-.honours {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
-.honours div {display:flex;align-items:center;gap:20px}
-.honours strong {font-size:clamp(3.5rem,6vw,5.5rem);line-height:1;color:#b99aff}
-.honours div+div strong {color:#7de5fc}
-.honours h3 {margin:0;max-width:13em}
 .story {max-width:800px;margin:clamp(50px,8vw,110px) auto}
 .story h1 {font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.045em}
 .story figure {margin:36px 0}
@@ -71,7 +66,6 @@
   .machine {width:min(100%,440px);margin:auto}
   .machine .btn {min-height:42px}
   .scroll-hint {display:none}
-  .honours {grid-template-columns:1fr}
   .about-photo {max-width:230px}
   .about-grid {gap:28px}
 }
@@ -88,7 +82,6 @@
   .btn-row {gap:8px}
   .lab-tabs {scrollbar-width:none}
   .facts li {font-size:.9rem;gap:8px;padding:10px}
-  .honours h3 {font-size:1.08rem}
 }
 @media(prefers-reduced-motion:reduce){
   .card:hover img,.card:focus-within img {transform:none}
