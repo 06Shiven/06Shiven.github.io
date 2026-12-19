@@ -9,12 +9,20 @@
   <meta property="og:title" content="Shiven Jaiswal · Mechatronics Engineering">
   <meta property="og:description" content="Mechatronics Engineering @ TMU · Propulsion Project Lead @ Metropolitan Hyperloop · Interactive engineering lab.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://06shiven.github.io/">
+  <meta property="og:image" content="https://06shiven.github.io/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shiven Jaiswal, mechatronics engineering portfolio">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3ESJ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/bouncy.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <script type="module" src="js/arm.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,9 +35,10 @@
       </button>
       <nav id="nav-links" class="nav-links" aria-label="Primary">
         <a href="#about">About</a>
-        <a href="#lab">The Lab</a>
         <a href="#projects">Projects</a>
+        <a href="#lab">The Lab</a>
         <a href="#experience">Experience</a>
+        <a href="#achievements">Awards</a>
         <a href="#skills">Skills</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
@@ -40,16 +49,23 @@
     <!-- HERO -->
     <section class="hero" id="top">
       <canvas id="hero-bg" aria-hidden="true"></canvas>
+      <div class="container hero-layout">
       <div class="hero-content">
         <p class="badge"><span class="pulse" aria-hidden="true"></span>Open to Summer 2027 Internships</p>
         <h1 class="hero-name">Shiven<br><span class="grad">Jaiswal</span></h1>
-        <p class="hero-title">Mechatronics Engineering Student @ <strong>Toronto Metropolitan University</strong><br>Propulsion Project Lead @ <strong>Metropolitan Hyperloop</strong></p>
+        <p class="hero-title">Mechatronics Engineering at <strong>Toronto Metropolitan University</strong>. Propulsion Project Lead at <strong>Metropolitan Hyperloop</strong>.</p>
         <p class="hero-sub mono">// software · controls · automation · robotics</p>
         <div class="hero-ctas">
           <a href="#lab" class="btn btn-primary">Try the Lab <span aria-hidden="true">→</span></a>
           <a href="#projects" class="btn btn-ghost">View Projects</a>
-          <a href="./Shiven_Jaiswal_Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download Resume</a>
+          <a href="./Shiven_Jaiswal_Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Résumé PDF ↗</a>
         </div>
+      </div>
+      <figure class="machine">
+        <img src="assets/odom.svg" alt="Illustration of a robot following a path">
+        <canvas tabindex="0" aria-label="3D robotic arm. Drag horizontally or use the arrow keys to rotate. Home resets rotation."></canvas>
+        <figcaption><span class="mono">↔ Drag to rotate</span><button class="chip btn btn-sm">Ⅱ Pause</button></figcaption>
+      </figure>
       </div>
       <a href="#about" class="scroll-hint" aria-label="Scroll to About"><span></span></a>
     </section>
@@ -63,8 +79,8 @@
         <div class="reveal">
           <p class="eyebrow mono">01 / about</p>
           <h2>Building where code meets hardware.</h2>
-          <p class="lead">I'm a Mechatronics Engineering student at Toronto Metropolitan University. I like working where software, controls and mechanical design meet. I'm the Propulsion Project Lead at Metropolitan Hyperloop, I've worked on automation and controls in industry, and I grew up in robotics, first as a VEX team captain and later as a coach.</p>
-          <p>Scroll down to <a href="#lab">the Lab</a> to try some of the ideas I work with: PID loops, odometry, inverse kinematics, path planning and more. Everything runs live in your browser.</p>
+          <p class="lead">I started building VEX robots in Brampton and went on to captain and coach my team. These days I design propulsion hardware for Metropolitan Hyperloop. In summer 2026, I worked on industrial controls and machine vision at an aluminum plant.</p>
+          <p>In <a href="#lab">the Lab</a>, you can try the control and navigation problems I’ve worked on, from getting a motor to stop on target to keeping track of a robot’s position.</p>
           <ul class="facts">
             <li><span class="mono">edu</span>B.Eng. Mechatronics, TMU · Sept 2024 – May 2029</li>
             <li><span class="mono">now</span>Propulsion Project Lead, Metropolitan Hyperloop</li>
@@ -75,13 +91,89 @@
       </div>
     </section>
 
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow mono">02 / selected work</p>
+          <h2>Featured projects</h2>
+        </div>
+        <div class="cards">
+          <article class="card reveal" id="work-hyper">
+            <a href="hyper.html" class="drawing" tabindex="-1" aria-hidden="true"><img width="760" height="400" loading="lazy" src="assets/hyper.svg" alt="Side view of a pod and the track reaction plate"></a>
+            <span class="project-org mono">Metropolitan Hyperloop</span>
+            <h3><a href="hyper.html">Hyperloop propulsion</a></h3>
+            <p>I lead propulsion development for our pod, from linear induction motor mounts to a Hall-effect speed sensor.</p>
+            <ul class="tags"><li>SOLIDWORKS</li><li>COMSOL</li><li>FEA</li></ul>
+            <div class="case-links">
+              <a href="hyper.html" aria-label="Read about Hyperloop propulsion">Read project ↗</a>
+              <button class="card-link" data-open-demo="hyper">Launch the pod →</button>
+            </div>
+          </article>
+          <article class="card reveal" id="work-plc">
+            <a href="plc.html" class="drawing" tabindex="-1" aria-hidden="true"><img width="760" height="400" loading="lazy" src="assets/plc.svg" alt="Concept of a vision sensor inspecting an alloy marking on a conveyor"></a>
+            <span class="project-org mono">Matalco · Brampton</span>
+            <h3><a href="plc.html">Machine vision on a saw line</a></h3>
+            <p>I configured and tested a vision system to verify cast numbers and alloy markings on aluminum billets.</p>
+            <ul class="tags"><li>KEYENCE IV4</li><li>ControlLogix</li><li>SCADA</li></ul>
+            <div class="case-links">
+              <a href="plc.html" aria-label="Read about Machine vision on a saw line">Read project ↗</a>
+              <button class="card-link" data-open-demo="plc">Try PLC logic →</button>
+            </div>
+          </article>
+          <article class="card reveal" id="work-odom">
+            <a href="odom.html" class="drawing" tabindex="-1" aria-hidden="true"><img width="760" height="400" loading="lazy" src="assets/odom.svg" alt="Robot heading and a dashed path across a field"></a>
+            <span class="project-org mono">VEX Robotics</span>
+            <h3><a href="odom.html">Robot localization</a></h3>
+            <p>I combined encoder and inertial readings to track our competition robot’s position and heading during autonomous runs.</p>
+            <ul class="tags"><li>C++</li><li>VEXcode</li><li>Odometry</li></ul>
+            <div class="case-links">
+              <a href="odom.html" aria-label="Read about Robot localization">Read project ↗</a>
+              <button class="card-link" data-open-demo="odom">Explore odometry →</button>
+            </div>
+          </article>
+          <article class="card reveal" id="work-pid">
+            <a href="pid.html" class="drawing" tabindex="-1" aria-hidden="true"><img width="760" height="400" loading="lazy" src="assets/pid.svg" alt="Step response curve overshooting and settling around a target"></a>
+            <span class="project-org mono">VEX Robotics</span>
+            <h3><a href="pid.html">PID motor control</a></h3>
+            <p>I implemented and tuned closed-loop controllers for repeatable motor movement on competition robots.</p>
+            <ul class="tags"><li>C++</li><li>Python</li><li>Feedback</li></ul>
+            <div class="case-links">
+              <a href="pid.html" aria-label="Read about PID motor control">Read project ↗</a>
+              <button class="card-link" data-open-demo="pid">Tune a controller →</button>
+            </div>
+          </article>
+          <article class="card reveal" id="work-maze">
+            <a href="maze.html" class="drawing" tabindex="-1" aria-hidden="true"><img width="760" height="400" loading="lazy" src="assets/maze.svg" alt="Grid maze with a highlighted route between two endpoints"></a>
+            <span class="project-org mono">Independent project</span>
+            <h3><a href="maze.html">Q-learning maze solver</a></h3>
+            <p>I built a maze generator and a live heatmap to see how three agents learn routes through trial and error.</p>
+            <ul class="tags"><li>Python</li><li>Pygame</li><li>Q-learning</li></ul>
+            <div class="case-links">
+              <a href="maze.html" aria-label="Read about Q-learning maze solver">Read project ↗</a>
+              <button class="card-link" data-open-demo="astar">Compare with A* →</button>
+            </div>
+          </article>
+          <article class="card reveal" id="work-web">
+            <a href="web.html" class="drawing" tabindex="-1" aria-hidden="true"><img width="760" height="400" loading="lazy" src="assets/web.svg" alt="Responsive desktop and phone interface illustration"></a>
+            <span class="project-org mono">Taylor’d Ergonomics · MR. Studios</span>
+            <h3><a href="web.html">Web development</a></h3>
+            <p>I built a company website and connected a real estate landing page to automated follow-up emails.</p>
+            <ul class="tags"><li>JavaScript</li><li>WordPress</li><li>HubSpot</li></ul>
+            <div class="case-links">
+              <a href="web.html" aria-label="Read about Web development">Read project ↗</a>
+              <a href="https://github.com/06Shiven/06Shiven.github.io">Portfolio source ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <!-- LAB -->
     <section class="section lab" id="lab">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow mono">02 / the lab</p>
-          <h2>Interactive Playground</h2>
-          <p class="lead">Don't just read about it. Tune a PID loop, drive a robot, plan a path. Every demo here is a live simulation.</p>
+          <p class="eyebrow mono">03 / the lab</p>
+          <h2>The engineering lab</h2>
+          <p class="lead">Tune a controller, move a robot arm or find a route through a maze. All eight simulations run in your browser.</p>
         </div>
 
         <div class="lab-tabs reveal" role="tablist" aria-label="Lab demos">
@@ -95,6 +187,12 @@
           <button role="tab" id="tab-motor" aria-controls="panel-motor" aria-selected="false" tabindex="-1" data-demo="motor">DC Motor</button>
         </div>
 
+        <div class="demo-tools">
+          <button id="demo-prev" class="btn btn-sm chip" aria-label="Previous simulation">←</button>
+          <span id="demo-count" class="mono">1 / 8</span>
+          <button id="demo-next" class="btn btn-sm chip" aria-label="Next simulation">→</button>
+          <a id="demo-source" href="https://github.com/06Shiven/06Shiven.github.io/blob/main/js/lab/pid.js">View code ↗</a>
+        </div>
         <div class="lab-stage reveal">
           <!-- PID -->
           <div class="lab-panel" role="tabpanel" id="panel-pid" aria-labelledby="tab-pid">
@@ -199,7 +297,7 @@
           <div class="lab-panel" role="tabpanel" id="panel-hyper" aria-labelledby="tab-hyper" hidden>
             <div class="panel-head">
               <h3>Hyperloop Pod Acceleration</h3>
-              <p>A simplified pod model, <span class="mono">a = (F<sub>thrust</sub> − c·v²) / m</span>. More thrust and less mass give faster launches, and aerodynamic drag sets the top speed.</p>
+              <p>A simplified pod model, <span class="mono">a = (F<sub>thrust</sub> − c·v²) / m</span>. More thrust and less mass give faster launches, and aerodynamic drag sets the top speed. Adjust a slider to compare launches at the same elapsed time.</p>
             </div>
             <canvas class="lab-canvas" id="hyper-tube" role="img" aria-label="Animated pod moving through a tube"></canvas>
             <div class="plot-pair">
@@ -295,73 +393,6 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow mono">03 / projects</p>
-          <h2>Things I've built &amp; worked on</h2>
-        </div>
-        <div class="cards">
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 12h13M12 6l6 6-6 6"/><circle cx="20" cy="12" r="1.5"/></svg>
-            </div>
-            <h3>Hyperloop Propulsion</h3>
-            <p class="card-role mono">Propulsion Project Lead · Metropolitan Hyperloop</p>
-            <p>Leading propulsion for the team's pod, focused on linear induction motor (LIM) propulsion, with design work in SOLIDWORKS, COMSOL and FEA.</p>
-            <ul class="tags"><li>LIM</li><li>SOLIDWORKS</li><li>COMSOL</li><li>FEA</li></ul>
-            <button class="card-link" data-open-demo="hyper">Try the pod sim →</button>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M2 17c3 0 3-10 6-10s3 7 6 7 3-4 6-4h2"/></svg>
-            </div>
-            <h3>PID Control Algorithms</h3>
-            <p class="card-role mono">C++ · Python</p>
-            <p>Tuning and implementing PID control loops in C++ and Python.</p>
-            <ul class="tags"><li>C++</li><li>Python</li><li>Controls</li></ul>
-            <button class="card-link" data-open-demo="pid">Tune a PID loop →</button>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.5"/></svg>
-            </div>
-            <h3>Odometry-Based Navigation</h3>
-            <p class="card-role mono">Robotics · Localization</p>
-            <p>Estimating a robot's pose from wheel encoder odometry.</p>
-            <ul class="tags"><li>Odometry</li><li>Encoders</li><li>Pose estimation</li></ul>
-            <button class="card-link" data-open-demo="odom">Drive the robot →</button>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h3M7 12h6"/></svg>
-            </div>
-            <h3>Automation &amp; Controls @ Matalco</h3>
-            <p class="card-role mono">Engineering Summer Student</p>
-            <ul class="card-list">
-              <li>PLC / SCADA troubleshooting</li>
-              <li>KEYENCE IV4 machine vision on a production saw line</li>
-              <li>ProSoft module linking equipment to a ControlLogix PLC</li>
-              <li>Worked across 6+ equipment types</li>
-              <li>Wrote 4 types of technical documents</li>
-            </ul>
-            <ul class="tags"><li>PLC</li><li>SCADA</li><li>Machine vision</li><li>ControlLogix</li></ul>
-            <button class="card-link" data-open-demo="plc">Play with ladder logic →</button>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg>
-            </div>
-            <h3>Website Development</h3>
-            <p class="card-role mono">Taylor'd Ergonomics · MR. Studios</p>
-            <p>Built Taylor'd Ergonomics' website end to end: frontend, backend and SEO. Before that, I was a Web Developer Intern at MR. Studios.</p>
-            <ul class="tags"><li>Frontend</li><li>Backend</li><li>SEO</li><li>WordPress</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- EXPERIENCE -->
     <section class="section" id="experience">
       <div class="container">
@@ -375,6 +406,7 @@
             <p class="tl-date mono">Nov 2025 – Present</p>
             <h3>Propulsion Project Lead</h3>
             <p class="tl-org">Metropolitan Hyperloop</p>
+            <ul><li>Lead propulsion design and coordinate motor mounting and suspension integration.</li><li>Model air gaps and coils in COMSOL and design a Hall-effect tachometer for speed measurement.</li></ul>
           </li>
           <li class="tl-item reveal">
             <span class="tl-dot" aria-hidden="true"></span>
@@ -382,29 +414,30 @@
             <h3>Engineering Summer Student, Automation &amp; Controls</h3>
             <p class="tl-org">Matalco Inc. · Brampton</p>
             <ul>
-              <li>PLC/SCADA troubleshooting</li>
-              <li>KEYENCE IV4 machine vision on a production saw line</li>
-              <li>ProSoft module linking equipment to a ControlLogix PLC</li>
+              <li>Troubleshot faults across six or more equipment types, including drives, sensors and encoders.</li>
+              <li>Tested machine vision on a production saw line and documented PLC commissioning procedures.</li>
             </ul>
           </li>
           <li class="tl-item reveal">
             <span class="tl-dot" aria-hidden="true"></span>
             <p class="tl-date mono">Mar – May 2026</p>
             <h3>Mechanical Design Team Lead</h3>
-            <p class="tl-org">MARS Competition Team · TMU</p>
+            <p class="tl-org">Metropolitan Aerospace Rocket Society (MARS) · TMU</p>
+            <ul><li>Led the competition team’s mechanical design work during the spring 2026 season.</li></ul>
           </li>
           <li class="tl-item reveal">
             <span class="tl-dot" aria-hidden="true"></span>
             <p class="tl-date mono">May – Aug 2025</p>
             <h3>Software Engineer / Website Developer</h3>
             <p class="tl-org">Taylor'd Ergonomics · Cambridge (Hybrid)</p>
-            <ul><li>End-to-end frontend, backend and SEO</li></ul>
+            <ul><li>Developed the company website, covering responsive pages, backend functionality and search optimization.</li></ul>
           </li>
           <li class="tl-item reveal">
             <span class="tl-dot" aria-hidden="true"></span>
             <p class="tl-date mono">Jun – Sep 2024</p>
             <h3>Web Developer Intern</h3>
             <p class="tl-org">MR. Studios</p>
+            <ul><li>Built a WordPress landing page and connected it to automated HubSpot email workflows.</li></ul>
           </li>
           <li class="tl-item reveal">
             <span class="tl-dot" aria-hidden="true"></span>
@@ -412,19 +445,28 @@
             <h3>Team Captain, later Coach</h3>
             <p class="tl-org">Brampton Robotics</p>
             <ul>
-              <li>4× VEX World Championship finalist</li>
-              <li>3× provincial championships</li>
+              <li>Built and programmed VEX IQ and V5 robots, drove in competition and coached younger teams.</li>
             </ul>
           </li>
         </ol>
       </div>
     </section>
 
+    <section class="section" id="achievements">
+      <div class="container reveal">
+        <p class="eyebrow mono">05 / achievements</p>
+        <h2>Competition highlights</h2>
+        <div class="honours">
+          <div><strong>4×</strong><h3>VEX World Championship finalist</h3></div>
+          <div><strong>3×</strong><h3>VEX provincial champion</h3></div>
+        </div>
+      </div>
+    </section>
     <!-- SKILLS -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow mono">05 / skills</p>
+          <p class="eyebrow mono">06 / skills</p>
           <h2>Toolbox</h2>
         </div>
         <div class="skills">
@@ -466,7 +508,7 @@
           <a class="btn btn-ghost" href="./Shiven_Jaiswal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </div>
 
-        <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/mbgyavqa" method="POST">
           <p class="form-title">Or send me a message</p>
           <div class="form-row">
             <label class="field">
@@ -495,7 +537,7 @@
             <button type="submit" class="btn btn-primary" id="cf-send">Send message</button>
             <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
           </div>
-          <p class="form-note" id="cf-note" hidden>Send the draft from your email app, or contact me on LinkedIn.</p>
+          <small>Messages are delivered through Formspree. You can also <a href="mailto:shivenjaiswal02@gmail.com">email me directly</a>.</small>
         </form>
       </div>
     </section>
@@ -504,7 +546,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Shiven Jaiswal · Brampton / Toronto, ON</p>
-      <p class="mono">Built with plain HTML, CSS &amp; Canvas. No frameworks.</p>
+      <p class="mono">Built with JavaScript, Canvas &amp; Three.js.</p>
     </div>
   </footer>
 

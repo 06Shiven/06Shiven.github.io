@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot localization · Shiven Jaiswal</title>
+  <meta name="description" content="I combined encoder and inertial readings to track our competition robot’s position and heading during autonomous runs.">
+  <meta property="og:image" content="https://06shiven.github.io/assets/social.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+  <header class="nav-inner"><a class="logo" href="./" aria-label="Shiven Jaiswal"><span>SJ</span></a><a href="./#work-odom">← All projects</a></header>
+  <main class="story container">
+    <p class="mono project-org">03 / VEX Robotics</p>
+    <h1>Robot localization</h1>
+    <p class="lead">I combined encoder and inertial readings to track our competition robot’s position and heading during autonomous runs.</p>
+    <ul class="tags"><li>C++</li><li>VEXcode</li><li>Odometry</li></ul>
+    <figure><img width="760" height="400" loading="lazy" src="assets/odom.svg" alt="Robot heading and a dashed path across a field"><figcaption>Concept illustration · Robot heading and a dashed path across a field</figcaption></figure>
+    <h2>Locating a moving robot</h2>
+    <p>A wheel encoder reports rotation. To navigate the field, our robot needed that motion expressed as a position and heading. I combined wheel travel with an inertial heading estimate in C++ to update the robot’s pose while it moved.</p>
+    <h2>Seeing drift</h2>
+    <p>Even a small heading error moves the estimated position sideways as the robot travels. The browser demo isolates encoder odometry so you can turn on error and compare the estimated path with the true path. Try a square and watch where the two paths end.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="./#tab-odom">Explore odometry →</a>
+      <a class="btn btn-ghost" href="https://github.com/06Shiven/06Shiven.github.io/blob/main/js/lab/odometry.js">Simulation source ↗</a>
+    </div>
+    <a class="next" href="pid.html">Next project · PID motor control →</a>
+  </main>
+</body>
+</html>

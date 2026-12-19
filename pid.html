@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PID motor control · Shiven Jaiswal</title>
+  <meta name="description" content="I implemented and tuned closed-loop controllers for repeatable motor movement on competition robots.">
+  <meta property="og:image" content="https://06shiven.github.io/assets/social.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+  <header class="nav-inner"><a class="logo" href="./" aria-label="Shiven Jaiswal"><span>SJ</span></a><a href="./#work-pid">← All projects</a></header>
+  <main class="story container">
+    <p class="mono project-org">04 / VEX Robotics</p>
+    <h1>PID motor control</h1>
+    <p class="lead">I implemented and tuned closed-loop controllers for repeatable motor movement on competition robots.</p>
+    <ul class="tags"><li>C++</li><li>Python</li><li>Feedback</li></ul>
+    <figure><img width="760" height="400" loading="lazy" src="assets/pid.svg" alt="Step response curve overshooting and settling around a target"><figcaption>Concept illustration · Step response curve overshooting and settling around a target</figcaption></figure>
+    <h2>Stopping on target</h2>
+    <p>A motor can cross its target while it still has momentum. I tuned the response by combining the current position error, its accumulated value and the rate at which it changes. I worked in C++ and Python to adjust how quickly the motor moved and how it settled.</p>
+    <h2>Reading a response curve</h2>
+    <p>The Lab recreates the tuning problem with a second-order model. Compare the underdamped and well-tuned presets at the same setpoint. Watch the peak above the target and the time it takes to stay within 2% of it.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="./#tab-pid">Tune a controller →</a>
+      <a class="btn btn-ghost" href="https://github.com/06Shiven/06Shiven.github.io/blob/main/js/lab/pid.js">Simulation source ↗</a>
+    </div>
+    <a class="next" href="maze.html">Next project · Q-learning maze solver →</a>
+  </main>
+</body>
+</html>

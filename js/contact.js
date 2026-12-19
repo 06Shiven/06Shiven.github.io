@@ -1,25 +1,11 @@
-/* Contact form: Formspree AJAX submit, with a mailto fallback until a real form ID is set. */
+/* Send to the same Formspree endpoint with or without JavaScript. */
 (function () {
   "use strict";
-
-  // ======================================================================
-  //  SET THIS: your Formspree form ID (the part after /f/ in the endpoint,
-  //  e.g. "xyzabcde"). See README → "Contact form".
-  // ======================================================================
-  const FORMSPREE_ID = "YOUR_FORM_ID";
-
-  // Fallback recipient for the mailto: link (only used while the ID above is unset).
-  // Assembled at runtime so the address never appears in the page text.
-  const FALLBACK_TO = ["shivenjaiswal02", "gmail.com"].join("@");
-
-  const PLACEHOLDER = "YOUR_FORM_ID";
-  const configured = FORMSPREE_ID && FORMSPREE_ID !== PLACEHOLDER;
-
   const form = document.getElementById("contact-form");
   if (!form) return;
   const btn = document.getElementById("cf-send");
   const statusEl = document.getElementById("cf-status");
-  const note = document.getElementById("cf-note");
+  form.noValidate = true;
   const fields = {
     name: document.getElementById("cf-name"),
     email: document.getElementById("cf-email"),
@@ -27,12 +13,6 @@
     message: document.getElementById("cf-message"),
   };
   const btnLabel = btn.textContent;
-
-  form.action = "https://formspree.io/f/" + FORMSPREE_ID;
-  if (!configured) {
-    btn.textContent = "Open email app";
-    note.hidden = false;
-  }
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -73,6 +53,7 @@
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (btn.disabled) return;
     setStatus("");
     const errs = validate();
     const firstBad = ["name", "email", "message"].find((k) => errs[k]);
@@ -82,18 +63,7 @@
     if (form.elements._gotcha.value) { form.reset(); setStatus("Thanks! Your message was sent.", "ok"); return; }
 
     const name = fields.name.value.trim();
-    const email = fields.email.value.trim();
     const subject = fields.subject.value.trim() || "Portfolio contact from " + name;
-    const message = fields.message.value.trim();
-
-    if (!configured) {
-      const body = message + "\n\n— " + name + " (" + email + ")";
-      const href = "mailto:" + FALLBACK_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      window.location.href = href;
-      setStatus("Opening your email app with the message filled in…", "ok");
-      return;
-    }
-
     setSending(true);
     try {
       const data = new FormData(form);

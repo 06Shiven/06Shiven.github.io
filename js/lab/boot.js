@@ -15,12 +15,17 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
-    if (focus) tab.focus();
+    if (focus) tab.focus({ preventScroll: true });
     // keep the selected tab visible in the (horizontally scrolling) tab strip without scrolling the page
     const strip = tab.parentElement;
-    const l = tab.offsetLeft - strip.offsetLeft, r = l + tab.offsetWidth;
-    if (l < strip.scrollLeft) strip.scrollTo({ left: l - 8, behavior: "smooth" });
-    else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: r - strip.clientWidth + 8, behavior: "smooth" });
+    const l = tab.offsetLeft, r = l + tab.offsetWidth;
+    if (l < strip.scrollLeft) strip.scrollLeft = l - 8;
+    else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth + 8;
+    const index = tabs.indexOf(tab);
+    document.getElementById("demo-source").href =
+      "https://github.com/06Shiven/06Shiven.github.io/blob/main/js/lab/" +
+      ( { odom: "odometry", hyper: "hyperloop", line: "linefollower" }[tab.dataset.demo] || tab.dataset.demo ) + ".js";
+    document.getElementById("demo-count").textContent = (index + 1) + " / " + tabs.length;
     Lab.activate(tab.dataset.demo);
   }
 
@@ -36,13 +41,29 @@
     });
   });
 
+  for (const [id, delta] of [["demo-prev", -1], ["demo-next", 1]]) {
+    document.getElementById(id).addEventListener("click", () => {
+      const i = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+      select(tabs[(i + delta + tabs.length) % tabs.length]);
+    });
+  }
+
+  function openDemo(tab) {
+    select(tab, true);
+    tab.parentElement.scrollIntoView({ block: "start" });
+  }
+  function followHash() {
+    const tab = tabs.find(t => "#tab-" + t.dataset.demo === location.hash);
+    if (tab) openDemo(tab);
+  }
+  window.addEventListener("hashchange", followHash);
+  window.addEventListener("load", followHash);
   // Project cards -> open a demo
   document.querySelectorAll("[data-open-demo]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const tab = tabs.find((t) => t.dataset.demo === btn.dataset.openDemo);
       if (!tab) return;
-      lab.scrollIntoView({ behavior: "smooth" });
-      select(tab);
+      openDemo(tab);
     });
   });
 
