@@ -24,7 +24,18 @@
   }
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
   links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && links.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  nav.addEventListener("focusout", e => {
+    if (!nav.contains(e.relatedTarget)) setMenu(false);
+  });
+  document.addEventListener("click", e => {
+    if (!nav.contains(e.target) || e.target.closest(".logo")) setMenu(false);
+  });
 
   // Active section highlight
   const navAnchors = [...links.querySelectorAll('a[href^="#"]')];

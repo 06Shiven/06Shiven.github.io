@@ -42,6 +42,8 @@ Lab.register("line", function () {
   }
 
   function reset() {
+    s.remaining = 0;
+    s.status = "";
     const k = 0;
     s.idx = s.sIdx = k;
     s.x = track[k][0]; s.y = track[k][1];
@@ -57,7 +59,11 @@ Lab.register("line", function () {
   }
 
   function simulate(dt) {
-    let n = Math.max(1, Math.round(dt / DT));
+    // Carry fractions across animation frames, including high refresh displays.
+    s.remaining += dt;
+    let n = Math.floor(s.remaining / DT + 1e-9);
+    if (!n) return;
+    s.remaining -= n * DT;
     const vel = speed.value, K = kp.value, TAU = cfg.tau;
     LOOK = cfg.look;
     while (n-- > 0) {

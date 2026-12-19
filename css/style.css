@@ -189,7 +189,8 @@ p { margin: 0 0 1em; }
 .panel-head h3 { font-size: 1.35rem; margin-bottom: 6px; }
 .panel-head p { color: var(--muted); max-width: 780px; font-size: .98rem; }
 .panel-head .mono { color: var(--accent); font-size: .9em; }
-.lab-canvas { display: block; width: 100%; background: #0c0a17; border: 1px solid var(--border); border-radius: 12px; touch-action: none; }
+.lab-canvas { display: block; width: 100%; background: #0c0a17; border: 1px solid var(--border); border-radius: 12px; }
+.lab-canvas.grab, .grid-canvas { touch-action: none; }
 .lab-canvas.grab { cursor: crosshair; }
 .grid-canvas { cursor: pointer; }
 .plot-pair { display: grid; gap: 12px; margin-top: 12px; grid-template-columns: 1fr; }

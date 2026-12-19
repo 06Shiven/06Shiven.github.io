@@ -26,12 +26,17 @@ Lab.register("hyper", function () {
   }
 
   function onParam() {
-    if (!s.running) { s.run = compute(); s.t = 0; readouts(); }
+    // Compare launches at the same elapsed time as the sliders move.
+    s.run = compute();
+    readouts();
+    drawPlots();
+    drawTube(0);
   }
 
   function launch() {
     s.run = compute(); s.t = 0; s.running = true;
     $("hyper-start").textContent = "Relaunch";
+    readouts();
   }
   function reset() {
     s.run = compute(); s.t = 0; s.running = false;

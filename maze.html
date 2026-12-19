@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Q-learning maze solver · Shiven Jaiswal</title>
+  <meta name="description" content="I built a maze generator and a live heatmap to see how three agents learn routes through trial and error.">
+  <meta property="og:image" content="https://06shiven.github.io/assets/social.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+  <header class="nav-inner"><a class="logo" href="./" aria-label="Shiven Jaiswal"><span>SJ</span></a><a href="./#work-maze">← All projects</a></header>
+  <main class="story container">
+    <p class="mono project-org">05 / Independent project</p>
+    <h1>Q-learning maze solver</h1>
+    <p class="lead">I built a maze generator and a live heatmap to see how three agents learn routes through trial and error.</p>
+    <ul class="tags"><li>Python</li><li>Pygame</li><li>Q-learning</li></ul>
+    <figure><img width="760" height="400" loading="lazy" src="assets/maze.svg" alt="Grid maze with a highlighted route between two endpoints"><figcaption>Concept illustration · Grid maze with a highlighted route between two endpoints</figcaption></figure>
+    <h2>Building the maze</h2>
+    <p>I used recursive backtracking to carve connected passages and chose the farthest reachable cell as the goal. The grid scales to fit the display, so I can change the maze dimensions without changing the window layout.</p>
+    <h2>Watching the agents learn</h2>
+    <p>Each agent sometimes explores and otherwise picks an action using its learned values. Wall hits and reversals carry penalties. The heatmap highlights positive values as they emerge. Compare this with A* in the Lab, which searches a known map.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="./#tab-astar">Compare with A* →</a>
+      <a class="btn btn-ghost" href="https://github.com/06Shiven/Q-learning-Maze-Solver">Project source ↗</a>
+    </div>
+    <a class="next" href="web.html">Next project · Web development →</a>
+  </main>
+</body>
+</html>

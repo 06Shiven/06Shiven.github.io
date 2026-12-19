@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyperloop propulsion · Shiven Jaiswal</title>
+  <meta name="description" content="I lead propulsion development for our pod, from linear induction motor mounts to a Hall-effect speed sensor.">
+  <meta property="og:image" content="https://06shiven.github.io/assets/social.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+  <header class="nav-inner"><a class="logo" href="./" aria-label="Shiven Jaiswal"><span>SJ</span></a><a href="./#work-hyper">← All projects</a></header>
+  <main class="story container">
+    <p class="mono project-org">01 / Metropolitan Hyperloop</p>
+    <h1>Hyperloop propulsion</h1>
+    <p class="lead">I lead propulsion development for our pod, from linear induction motor mounts to a Hall-effect speed sensor.</p>
+    <ul class="tags"><li>SOLIDWORKS</li><li>COMSOL</li><li>FEA</li></ul>
+    <figure><img width="760" height="400" loading="lazy" src="assets/hyper.svg" alt="Side view of a pod and the track reaction plate"><figcaption>Concept illustration · Side view of a pod and the track reaction plate</figcaption></figure>
+    <h2>Keeping the air gap consistent</h2>
+    <p>The motor needs clearance from the reaction plate as the pod moves. That makes suspension geometry and motor mounting part of the electromagnetic design. I model the mounts and suspension interfaces in SOLIDWORKS and AutoCAD and use finite element analysis to check the mechanical design.</p>
+    <h2>Measuring motion</h2>
+    <p>I study air gaps, mesh density and coil configurations in COMSOL. I also designed a Hall-effect tachometer to measure rotational speed and derive linear velocity. The Lab uses a simplified thrust and drag model to show the effect of mass on acceleration. Its numbers are illustrative.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="./#tab-hyper">Launch the pod →</a>
+      <a class="btn btn-ghost" href="https://github.com/06Shiven/06Shiven.github.io/blob/main/js/lab/hyperloop.js">Simulation source ↗</a>
+    </div>
+    <a class="next" href="plc.html">Next project · Machine vision on a saw line →</a>
+  </main>
+</body>
+</html>
